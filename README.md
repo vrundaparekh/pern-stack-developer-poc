@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+AI-Powered Note-Taking Platform (PERN Stack)
 
-## Getting Started
+A note-taking application featuring real-time AI content processing.
 
-First, run the development server:
+Links: 
+Live Application :
+Demo Video : 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Key Features :
+- AI Content Engine : Powered by Groq API for near-instant "AI Improve," "Summarize," and "Auto-Tags" functionality.
+- Theme Intelligence: Custom-engineered Dark/Light mode toggle using next-themes and Tailwind CSS utility classes.
+- Data Integrity: Implemented "Null Guard" logic and Z-index (z-50) Toast notifications to prevent empty notes from entering the   database. 
+- Responsive UI: Mobile-first design built with Tailwind CSS and shadcn/ui.
+- Secure Auth: User authentication and session management powered by Clerk.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tech Stack :
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Frontend: Next.js 14 (App Router), TypeScript, Tailwind CSS.
+Backend: Node.js API Routes (Next.js Serverless).
+Database: PostgreSQL hosted on Neon DB.
+Authentication: Clerk Auth.
+AI Engine: Groq (Llama-3 model).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Architecture & Logic :
 
-## Learn More
+1. Theme Management
 
-To learn more about Next.js, take a look at the following resources:
+The application uses a ThemeProvider to inject a .dark class into the HTML root. Components use adaptive Tailwind classes (e.g., bg-white dark:bg-slate-900) to ensure a seamless visual transition.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. AI Methodology
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The AI features are integrated via a dedicated API route that communicates with Groq.
 
-## Deploy on Vercel
+    Improve: Refined grammar and sentence structure.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+    Summarize: Extracts core concepts into a concise paragraph.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    Auto-Tags: Intelligently analyzes content to generate uppercase title prefixes.
+
+3. Validation & UX
+
+    To maintain database health, the NoteEditor component:
+
+    Trims whitespace and validates input length before permitting a POST request to Neon.
+
+    Utilizes a fixed z-50 Toast system to provide non-intrusive feedback that floats above all UI layers.
+
+Installation & Setup
+Environment Variables
+
+Create a .env.local file and add your credentials:
+DATABASE_URL="your_neon_url"
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="your_clerk_key"
+CLERK_SECRET_KEY="your_clerk_secret"
+GROQ_API_KEY="your_groq_key"
